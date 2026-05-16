@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таро & Восковые отливки | Елена</title>
+    <!-- Подключение современного шрифта -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Современная минималистичная палитра (изумруд и бронза) */
+        :root {
+            --bg-dark: #091410; /* Глубокий почти черный изумрудный */
+            --bg-card: #11221c; /* Благородный изумрудный для карточек */
+            --accent-bronze: #cd7f32; /* Классическая бронза */
+            --bronze-glow: #e5a663; /* Светлая бронза для сияния */
+            --text-light: #f0f4f2;
+            --text-muted: #8fa39b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Современная минималистичная шапка */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        header .subtitle {
+            font-size: 0.9rem;
+            color: var(--accent-bronze);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        header .slogan {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Интерактивная зона с картой */
+        .card-zone {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(205, 127, 50, 0.2);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 50px;
+        }
+
+        /* Рубашка/Колода карт */
+        .tarot-card-wrapper {
+            perspective: 1000px;
+            width: 140px;
+            height: 220px;
+            margin: 0 auto 30px auto;
+        }
+
+        .tarot-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .tarot-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 2px solid var(--accent-bronze);
+        }
+
+        /* Рубашка */
+        .card-back {
+            background: linear-gradient(135deg, #162e26 0%, #0d1c17 100%);
+            box-shadow: inset 0 0 15px rgba(205, 127, 50, 0.3);
+        }
+
+        .card-back-pattern {
+            width: 85%;
+            height: 90%;
+            border: 1px dashed rgba(205, 127, 50, 0.4);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-bronze);
+            font-size: 2rem;
+        }
+
+        /* Лицевая сторона */
+        .card-front {
+            background-color: #1a332a;
+            transform: rotateY(180deg);
+            padding: 10px;
+        }
+
+        .card-front-content {
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(205, 127, 50, 0.3);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card-name {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-bronze);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Текстовый блок под картой */
+        .prediction-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .prediction-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            min-height: 48px;
+        }
+
+        /* Минималистичная кнопка */
+        .action-btn {
+            display: inline-block;
+            width: 100%;
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--accent-bronze);
+            padding: 14px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: var(--accent-bronze);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(205, 127, 50, 0.4);
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(143, 163, 155, 0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <h1>Елена</h1>
+            <div class="subtitle">Таро & Восковые отливки</div>
+            <div class="slogan">Бережно очищаю прошлое по воску и открываю твоё истинное будущее на картах Таро</div>
+        </header>
+
+        <!-- Расклад -->
+        <main class="card-zone">
+            <div class="tarot-card-wrapper">
+                <div class="tarot-card" id="tarot-card" onclick="drawCard()">
+                    <!-- Рубашка -->
+                    <div class="card-face card-back">
+                        <div class="card-back-pattern">✦</div>
+                    </div>
+                    <!-- Лицевая сторона -->
+                    <div class="card-face card-front">
+                        <div class="card-front-content">
+                            <div class="card-emoji" id="card-emoji">🔮</div>
+                            <div class="card-name" id="card-name">Карта</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prediction-title" id="pred-title">Каков твой ресурс на сегодня?</div>
+            <div class="prediction-text" id="pred-text">Нажми на колоду выше, чтобы активировать предсказание и получить совет.</div>
+            
+            <a href="https://t.me/nosovataro" class="action-btn" id="action-btn" target="_blank">Открой послание Вселенной</a>
+        </main>
+
+        <!-- Футер -->
+        <footer>
+            © Елена | Минимализм & Магия
+        </footer>
+    </div>
+
+    <script>
+        // База карт с советами по ресурсу
+        const pool = [
+            {
+                name: "Звезда",
+                emoji: "✨",
+                title: "Твой ресурс сегодня: Вдохновение и надежда",
+                text: "Вселенная транслирует: твои силы возвращаются. Перестань сомневаться в будущем. Сегодня лучший день для того, чтобы смыть усталость водой и помечтать о глобальном. Твои дороги открыты."
+            },
+            {
+                name: "Сила",
+                emoji: "🦁",
+                title: "Твой ресурс сегодня: Внутренний огонь",
+                text: "Ты гораздо сильнее, чем тебе кажется. Но истинная сила сейчас — в мягкости, а не в борьбе. Укроти свою внутреннюю тревогу, защити свои границы, и ты почувствуешь колоссальный прилив энергии."
+            },
+            {
+                name: "Императрица",
+                emoji: "👑",
+                title: "Твой ресурс сегодня: Забота о себе",
+                text: "Хватит спасать весь мир, пришло время наполнить себя. Позволь себе роскошь отдыха, окружи себя красотой или прими теплую ванну. Твое очищение и расцвет начинаются с любви к своему телу."
+            },
+            {
+                name: "Колесо Фортуны",
+                emoji: "🎡",
+                title: "Твой ресурс сегодня: Доверие потоку",
+                text: "Напряжение блокирует твои финансы и силы. Отпусти контроль. Сегодня все сложится наилучшим образом, если ты перестанешь сопротивляться переменам. Позволь магии случиться."
+            },
+            {
+                name: "Маг",
+                emoji: "🪄",
+                title: "Твой ресурс сегодня: Твоя воля",
+                text: "Ты — автор своей реальности. Хватит ждать знаков, у тебя уже есть все инструменты. Сконцентрируйся на главной цели, отбрось чужие чужие мнения, и финансовый застой сдвинется с мертвой точки."
+            }
+        ];
+
+        let canClick = true;
+
+        function drawCard() {
+            if (!canClick) return;
+            canClick = false;
+
+            const card = document.getElementById('tarot-card');
+            const cardEmoji = document.getElementById('card-emoji');
+            const cardName = document.getElementById('card-name');
+            const predTitle = document.getElementById('pred-title');
+            const predText = document.getElementById('pred-text');
+            const actionBtn = document.getElementById('action-btn');
+
+            // Выбираем случайную карту
+            const randomCard = pool[Math.floor(Math.random() * pool.length)];
+
+            // Анимация переворота
+            card.classList.add('flipped');
+
+            // Подменяем значения в момент, когда карта повернута ребро к экрану
+            setTimeout(() => {
+                cardEmoji.innerText = randomCard.emoji;
+                cardName.innerText = randomCard.name;
+                predTitle.innerText = randomCard.title;
+                predText.innerText = randomCard.text;
+                
+                // Меняем текст кнопки на призыв к действию
+                actionBtn.innerText = "Получить личный разбор в Telegram";
+            }, 300);
+        }
+    </script>
+</body>
+</html>
